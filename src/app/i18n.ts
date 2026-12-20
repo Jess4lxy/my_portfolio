@@ -11,6 +11,9 @@ export const t = {
     projects: 'Proyectos',
     code: 'Código',
     backToTop: 'Volver arriba',
+    aboutMe: 'Sobre mí',
+    experience: 'Experiencia',
+    education: 'Educación',
   },
   en: {
     greeting: "Hi, I'm",
@@ -22,8 +25,38 @@ export const t = {
     projects: 'Projects',
     code: 'Code',
     backToTop: 'Back to top',
+    aboutMe: 'About me',
+    experience: 'Experience',
+    education: 'Education',
   },
 } as const;
+
+export const experience = [
+  {
+    role: { es: 'Desarrollador de software', en: 'Software Developer' },
+    org: 'Haibu',
+    period: { es: '2024 – Presente', en: '2024 – Present' },
+    desc: {
+      es: 'Desarrollo de un sistema de reclutamiento y gestión de candidatos y personal, con .NET y SQL Server, incluyendo la integración de un bot de WhatsApp dedicado al reclutamiento automatizado y el uso de inteligencia artificial para apoyar la selección de candidatos y automatizar procesos internos.',
+      en: 'Development of a recruitment and candidate/workforce management system with .NET and SQL Server, including a dedicated WhatsApp bot for automated recruitment and the use of AI to support candidate screening and automate internal processes.',
+    },
+  },
+];
+
+export const education = [
+  {
+    title: {
+      es: 'Ingeniería en Desarrollo y Gestión de Software',
+      en: 'Software Development & Management Engineering',
+    },
+    org: 'Universidad Tecnológica Metropolitana (UTM), Mérida',
+    period: { es: '2023 – Presente', en: '2023 – Present' },
+    desc: {
+      es: 'Formación en desarrollo de software full stack (web y móvil), diseño de bases de datos y arquitectura de aplicaciones, con proyectos que abarcan desde APIs y aplicaciones web progresivas hasta la automatización de procesos y la integración de inteligencia artificial.',
+      en: 'Training in full-stack software development (web and mobile), database design, and application architecture, with projects ranging from APIs and progressive web apps to process automation and AI integration.',
+    },
+  },
+];
 
 export const projects = [
   {

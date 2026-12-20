@@ -5,7 +5,7 @@ import TypingAnimation from "./components/TypingAnimation";
 import Header from "./components/Header";
 import BackToTop from "./components/BackToTop";
 import { useLanguage } from "./components/LanguageProvider";
-import { t, projects } from "./i18n";
+import { t, projects, experience, education } from "./i18n";
 
 export default function Home() {
   const { lang } = useLanguage();
@@ -143,6 +143,37 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* experience & education */}
+      <section id="experiencia" className="relative z-10 container mx-auto px-6 pb-20 lg:pb-28 scroll-mt-20">
+        <h2 className="text-3xl lg:text-4xl font-bold text-white mb-10">{tr.aboutMe}</h2>
+        <div className="grid gap-10 md:grid-cols-2">
+          <div>
+            <h3 className="text-xl font-semibold text-green-400 mb-6">{tr.experience}</h3>
+            <div className="space-y-6">
+              {experience.map((item) => (
+                <div key={item.org} className="border-l-2 border-gray-700 pl-4">
+                  <div className="text-white font-semibold">{item.role[lang]}</div>
+                  <div className="text-gray-400 text-sm">{item.org} · {item.period[lang]}</div>
+                  <p className="text-gray-300 mt-2">{item.desc[lang]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold text-green-400 mb-6">{tr.education}</h3>
+            <div className="space-y-6">
+              {education.map((item) => (
+                <div key={item.org} className="border-l-2 border-gray-700 pl-4">
+                  <div className="text-white font-semibold">{item.title[lang]}</div>
+                  <div className="text-gray-400 text-sm">{item.org} · {item.period[lang]}</div>
+                  <p className="text-gray-300 mt-2">{item.desc[lang]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* projects */}
       <section id="proyectos" className="relative z-10 container mx-auto px-6 pb-20 lg:pb-28 scroll-mt-20">
