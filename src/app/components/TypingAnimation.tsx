@@ -61,10 +61,10 @@ export default function TypingAnimation({
   return (
     <span>
       {baseText}{' '}
-      <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+      <span className="text-green-400">
         {currentText}
       </span>
-      <span className={`text-blue-400 ${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-75`}>
+      <span className={`text-green-400 ${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-75`}>
         |
       </span>
     </span>

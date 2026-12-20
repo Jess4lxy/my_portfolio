@@ -6,17 +6,12 @@ export default function Header() {
   const { lang, toggle } = useLanguage();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-purple-900/15 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900/70 backdrop-blur-md">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          
-          {/* logo (remember to make and swap it later) */} 
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">J-A</span>
-            </div>
-            <span className="text-white font-bold text-xl">Jess4lxy</span>
-          </div>
+
+          {/* logo */}
+          <span className="text-white font-semibold text-xl">Jess4lxy</span>
 
           {/* controls */}
           <div className="flex items-center space-x-4">
