@@ -14,6 +14,7 @@ export const t = {
     aboutMe: 'Sobre mí',
     experience: 'Experiencia',
     education: 'Educación',
+    available: 'Abierto a oportunidades',
   },
   en: {
     greeting: "Hi, I'm",
@@ -28,6 +29,7 @@ export const t = {
     aboutMe: 'About me',
     experience: 'Experience',
     education: 'Education',
+    available: 'Open to opportunities',
   },
 } as const;
 

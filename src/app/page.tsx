@@ -20,6 +20,12 @@ export default function Home() {
           
           {/* left section - introduction */}
           <div className="space-y-8">
+            {/* availability — quita esta línea si no estás buscando */}
+            <div className="flex items-center gap-2 text-sm text-gray-400">
+              <span className="w-2 h-2 rounded-full bg-green-400"></span>
+              {tr.available}
+            </div>
+
             {/* greeting */}
             <div className="space-y-4">
               <h1 className="text-4xl lg:text-6xl font-semibold text-white">

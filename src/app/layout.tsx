@@ -14,8 +14,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mi Portafolio | Desarrollador Full Stack",
-  description: "Portafolio personal de un desarrollador full stack especializado en crear soluciones web interactivas y funcionales.",
+  // TODO: reemplazar por el dominio real de Vercel para que la vista previa use URLs absolutas
+  metadataBase: new URL("https://alexis-portfolio.vercel.app"),
+  title: "Alexis Martínez — Full Stack Developer",
+  description:
+    "Desarrollador full stack en Mérida: construyo aplicaciones web y APIs de principio a fin con Vue, Next.js, Node y .NET.",
+  openGraph: {
+    title: "Alexis Martínez — Full Stack Developer",
+    description:
+      "Desarrollador full stack en Mérida: aplicaciones web y APIs de principio a fin.",
+    type: "website",
+    locale: "es_MX",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alexis Martínez — Full Stack Developer",
+    description:
+      "Desarrollador full stack en Mérida: aplicaciones web y APIs de principio a fin.",
+  },
 };
 
 export default function RootLayout({
