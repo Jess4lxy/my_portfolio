@@ -1,44 +1,15 @@
+'use client';
+
 import Image from "next/image";
 import TypingAnimation from "./components/TypingAnimation";
 import Header from "./components/Header";
 import BackToTop from "./components/BackToTop";
-
-const projects = [
-  {
-    title: "StockAlert",
-    description:
-      "Inventario inteligente para pequeños negocios: registra movimientos, detecta stock bajo y dispara alertas y reposición automática.",
-    tech: ["Vue 3", "TypeScript", "Node.js", "PostgreSQL", "n8n"],
-    repo: "https://github.com/Jess4lxy/StockAlert-project",
-    demo: "https://stockalert-beta.vercel.app",
-  },
-  {
-    title: "Tailo",
-    description:
-      "Asistente conversacional con IA local (Ollama + Llama 3.1): RAG con ChromaDB, function calling y memoria persistente. Sin nube.",
-    tech: ["Python", "Ollama", "RAG", "ChromaDB", "FastAPI"],
-    repo: "https://github.com/Jess4lxy/tailo-swingtails",
-    demo: null,
-  },
-  {
-    title: "Mis Actividades",
-    description:
-      "PWA para gestionar actividades: funciona offline con IndexedDB, notificaciones push y sincronización en segundo plano.",
-    tech: ["PWA", "JavaScript", "Service Worker", "IndexedDB"],
-    repo: "https://github.com/Jess4lxy/mis-actividades-pwa",
-    demo: null,
-  },
-  {
-    title: "API Fixya",
-    description:
-      "API REST en capas (controladores, servicios, repositorios) con validación, autenticación JWT y documentación Swagger.",
-    tech: ["Node.js", "Express", "PostgreSQL", "JWT", "Swagger"],
-    repo: "https://github.com/Jess4lxy/api-fixya",
-    demo: null,
-  },
-];
+import { useLanguage } from "./components/LanguageProvider";
+import { t, projects } from "./i18n";
 
 export default function Home() {
+  const { lang } = useLanguage();
+  const tr = t[lang];
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 relative overflow-hidden">
       <Header />
@@ -68,7 +39,7 @@ export default function Home() {
                     "Allan",
                     "Jess4lxy"
                   ]}
-                  baseText="Hola, soy"
+                  baseText={tr.greeting}
                   typingSpeed={120}
                   deletingSpeed={60}
                   pauseTime={2500}
@@ -76,15 +47,13 @@ export default function Home() {
               </h1>
               
               <div className="text-xl lg:text-2xl text-green-400 font-mono">
-                &lt; Desarrollador Full Stack /&gt;
+                &lt; {tr.role} /&gt;
               </div>
             </div>
 
             {/* description */}
             <p className="text-gray-300 text-lg lg:text-xl leading-relaxed max-w-lg">
-              Desarrollador full stack con experiencia en diseño, desarrollo y mantenimiento de aplicaciones web 
-              utilizando tecnologías front-end y back-end. Especialista en crear soluciones 
-              interactivas y funcionales.
+              {tr.about}
             </p>
 
             {/* contact links */}
@@ -118,14 +87,14 @@ export default function Home() {
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                Contacto
+                {tr.contact}
               </a>
             </div>
 
             {/* action buttons */}
             <div className="flex flex-wrap gap-4">
               <a href="#proyectos" className="inline-block px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105">
-                Ver proyectos
+                {tr.viewProjects}
               </a>
             </div>
           </div>
@@ -177,7 +146,7 @@ export default function Home() {
 
       {/* projects */}
       <section id="proyectos" className="relative z-10 container mx-auto px-6 pb-20 lg:pb-28 scroll-mt-20">
-        <h2 className="text-3xl lg:text-4xl font-bold text-white mb-10">Proyectos</h2>
+        <h2 className="text-3xl lg:text-4xl font-bold text-white mb-10">{tr.projects}</h2>
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project) => (
             <div
@@ -185,7 +154,7 @@ export default function Home() {
               className="bg-gray-800/50 border border-gray-700 rounded-xl p-6 hover:border-green-500/50 transition-colors"
             >
               <h3 className="text-xl font-semibold text-white mb-2">{project.title}</h3>
-              <p className="text-gray-300 mb-4">{project.description}</p>
+              <p className="text-gray-300 mb-4">{project.description[lang]}</p>
               <div className="flex flex-wrap gap-2 mb-5">
                 {project.tech.map((tech) => (
                   <span key={tech} className="text-xs font-mono px-2 py-1 bg-gray-900 text-green-400 rounded">
@@ -195,7 +164,7 @@ export default function Home() {
               </div>
               <div className="flex gap-4">
                 <a href={project.repo} target="_blank" className="text-sm text-white hover:text-green-400 transition-colors">
-                  Código →
+                  {tr.code} →
                 </a>
                 {project.demo && (
                   <a href={project.demo} target="_blank" className="text-sm text-green-400 hover:text-green-300 transition-colors">

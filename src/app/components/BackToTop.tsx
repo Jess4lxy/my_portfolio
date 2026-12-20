@@ -1,8 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from './LanguageProvider';
+import { t } from '../i18n';
 
 export default function BackToTop() {
+  const { lang } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,7 +20,7 @@ export default function BackToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label="Volver arriba"
+      aria-label={t[lang].backToTop}
       className={`fixed bottom-8 right-8 z-50 p-3 rounded-lg text-white bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg transition-all duration-300 transform hover:scale-105 ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
