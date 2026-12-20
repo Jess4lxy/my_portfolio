@@ -1,6 +1,42 @@
 import Image from "next/image";
 import TypingAnimation from "./components/TypingAnimation";
 import Header from "./components/Header";
+import BackToTop from "./components/BackToTop";
+
+const projects = [
+  {
+    title: "StockAlert",
+    description:
+      "Inventario inteligente para pequeños negocios: registra movimientos, detecta stock bajo y dispara alertas y reposición automática.",
+    tech: ["Vue 3", "TypeScript", "Node.js", "PostgreSQL", "n8n"],
+    repo: "https://github.com/Jess4lxy/StockAlert-project",
+    demo: "https://stockalert-beta.vercel.app",
+  },
+  {
+    title: "Tailo",
+    description:
+      "Asistente conversacional con IA local (Ollama + Llama 3.1): RAG con ChromaDB, function calling y memoria persistente. Sin nube.",
+    tech: ["Python", "Ollama", "RAG", "ChromaDB", "FastAPI"],
+    repo: "https://github.com/Jess4lxy/tailo-swingtails",
+    demo: null,
+  },
+  {
+    title: "Mis Actividades",
+    description:
+      "PWA para gestionar actividades: funciona offline con IndexedDB, notificaciones push y sincronización en segundo plano.",
+    tech: ["PWA", "JavaScript", "Service Worker", "IndexedDB"],
+    repo: "https://github.com/Jess4lxy/mis-actividades-pwa",
+    demo: null,
+  },
+  {
+    title: "API Fixya",
+    description:
+      "API REST en capas (controladores, servicios, repositorios) con validación, autenticación JWT y documentación Swagger.",
+    tech: ["Node.js", "Express", "PostgreSQL", "JWT", "Swagger"],
+    repo: "https://github.com/Jess4lxy/api-fixya",
+    demo: null,
+  },
+];
 
 export default function Home() {
   return (
@@ -88,25 +124,25 @@ export default function Home() {
 
             {/* action buttons */}
             <div className="flex flex-wrap gap-4">
-              <button className="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105">
-                Sobre Mí
-              </button>
-              <button className="px-6 py-3 border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-semibold rounded-lg transition-all duration-300">
-                Descargar CV
-              </button>
+              <a href="#proyectos" className="inline-block px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105">
+                Ver proyectos
+              </a>
             </div>
           </div>
 
           {/* right section - visual elements */}
           <div className="relative flex justify-center lg:justify-end">
             <div className="relative">
-              {/* main image placeholder */}
-              <div className="w-80 h-80 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 border-4 border-gray-600 flex items-center justify-center">
-                <div className="text-gray-400 text-center">
-                  <svg className="w-24 h-24 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                  </svg>
-                </div>
+              {/* profile photo — drop your image at public/foto.jpg */}
+              <div className="w-80 h-80 lg:w-96 lg:h-96 rounded-full border-4 border-gray-600 overflow-hidden relative bg-gradient-to-br from-gray-700 to-gray-900">
+                <Image
+                  src="/foto.jpg"
+                  alt="Alexis Martínez"
+                  fill
+                  sizes="(min-width: 1024px) 24rem, 20rem"
+                  className="object-cover"
+                  priority
+                />
               </div>
 
               {/* floating tech icons */}
@@ -138,6 +174,41 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* projects */}
+      <section id="proyectos" className="relative z-10 container mx-auto px-6 pb-20 lg:pb-28 scroll-mt-20">
+        <h2 className="text-3xl lg:text-4xl font-bold text-white mb-10">Proyectos</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {projects.map((project) => (
+            <div
+              key={project.title}
+              className="bg-gray-800/50 border border-gray-700 rounded-xl p-6 hover:border-green-500/50 transition-colors"
+            >
+              <h3 className="text-xl font-semibold text-white mb-2">{project.title}</h3>
+              <p className="text-gray-300 mb-4">{project.description}</p>
+              <div className="flex flex-wrap gap-2 mb-5">
+                {project.tech.map((tech) => (
+                  <span key={tech} className="text-xs font-mono px-2 py-1 bg-gray-900 text-green-400 rounded">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="flex gap-4">
+                <a href={project.repo} target="_blank" className="text-sm text-white hover:text-green-400 transition-colors">
+                  Código →
+                </a>
+                {project.demo && (
+                  <a href={project.demo} target="_blank" className="text-sm text-green-400 hover:text-green-300 transition-colors">
+                    Demo →
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <BackToTop />
     </div>
   );
 }
