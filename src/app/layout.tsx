@@ -14,8 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  // TODO: reemplazar por el dominio real de Vercel para que la vista previa use URLs absolutas
-  metadataBase: new URL("https://alexis-portfolio.vercel.app"),
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"
+  ),
   title: "Alexis Martínez — Full Stack Developer",
   description:
     "Desarrollador full stack en Mérida: construyo aplicaciones web y APIs de principio a fin con Vue, Next.js, Node y .NET.",
